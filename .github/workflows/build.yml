@@ -20,6 +20,15 @@ jobs:
       - name: Build
         run: gradle build remapJar --no-daemon
 
+      - name: Show jar contents
+        run: |
+          echo "=== build/libs ==="
+          ls -la build/libs || true
+          for f in build/libs/*.jar; do
+            echo "=== содержимое: $f ==="
+            unzip -l "$f" || true
+          done
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
