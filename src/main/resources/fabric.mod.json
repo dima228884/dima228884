@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "astra",
+  "version": "${version}",
+  "name": "Astra Visuals",
+  "description": "Visual HUD modules for Minecraft",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.astra.Astra"
+    ],
+    "client": [
+      "com.astra.client.AstraClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11"
+  }
+}
