@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version "${loom_version}"
+    id 'fabric-loom' version '1.15.5'
 }
 
 version = project.mod_version
@@ -33,4 +33,20 @@ tasks.withType(JavaCompile).configureEach {
 java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        astra {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
 }
